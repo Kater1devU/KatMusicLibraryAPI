@@ -56,3 +56,17 @@ jobs:
           tags: |
             kater1/kat-music-api:latest
             kater1/kat-music-api:${{ github.sha }}
+
+  deploy:
+    name: Deploy to Windows Docker
+    runs-on: [self-hosted, Windows, X64]
+    needs: docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Deploy application
+        shell: cmd
+        run: deploy.bat
