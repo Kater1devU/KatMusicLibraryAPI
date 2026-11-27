@@ -25,7 +25,7 @@ echo [3/3] Checking API health...
 set RETRY=0
 
 :healthcheck
-curl --fail --silent http://localhost:8080/api/songs >nul
+curl --fail --silent http://localhost:8080/health >nul
 
 if not errorlevel 1 goto success
 
@@ -43,7 +43,7 @@ echo =====================================
 echo       DEPLOYMENT SUCCESS!
 echo =====================================
 echo API is available at:
-echo http://localhost:8080/api/songs
+echo http://localhost:8080/health
 echo.
 exit /b 0
 
