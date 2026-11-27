@@ -69,4 +69,4 @@ jobs:
 
       - name: Deploy application
         shell: cmd
-        run: deploy.bat
+        run: call "%GITHUB_WORKSPACE%\deploy.bat"
