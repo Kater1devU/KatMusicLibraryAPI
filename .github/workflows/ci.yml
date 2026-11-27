@@ -69,4 +69,5 @@ jobs:
 
       - name: Deploy application
         shell: cmd
-        run: call "%GITHUB_WORKSPACE%\deploy.bat"
+        working-directory: ${{ github.workspace }}
+        run: .\deploy.bat
