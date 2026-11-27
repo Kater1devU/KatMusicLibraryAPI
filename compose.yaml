@@ -1,6 +1,6 @@
 services:
   music-api:
-    image: kat-music-api:1.0
+    image: kater1/kat-music-api:latest
     container_name: kat-music-api
     ports:
       - "8080:8080"
